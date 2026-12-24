@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.9",
     "nitro-ui-core": "0.7.0",
     "nitro-ui-renderer": "0.7.0",
     "nitro-ui-navigation": "0.7.0",
