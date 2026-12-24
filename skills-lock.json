@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "liteapi-travel": {
+      "commit": "2d9a74b0d4d5eb18cc68461d046428f1a80991d8",
+      "computedHash": "d569599111c781f7cc5cecedbb0bce775a3ba451c1cd2a0186503e85bc2b64b4",
+      "skillPath": "SKILL.md",
+      "source": "liteapi-travel/liteapi-travel-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
