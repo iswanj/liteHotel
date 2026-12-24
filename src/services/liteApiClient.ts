@@ -4,7 +4,6 @@ import {
   API_VERSION,
   DEFAULT_PAGE_SIZE,
   HOTELS_PATH,
-  LITEAPI_SANDBOX_API_KEY,
   MAX_PAGE_SIZE,
   PLACES_PATH,
   REQUEST_TIMEOUT_MS,
@@ -224,7 +223,7 @@ async function requestJson(
     const response = await fetch(url, {
       method: 'GET',
       headers: {
-        'X-API-Key': LITEAPI_SANDBOX_API_KEY,
+        'X-API-Key': readLiteApiKey(),
         accept: 'application/json',
       },
       signal: requestSignal,
@@ -303,6 +302,15 @@ function narrowHotelIds(value: unknown, hotels: HotelListItem[]): string[] {
       .filter((id) => id.length > 0)
   }
   return hotels.map((hotel) => hotel.id)
+}
+
+function readLiteApiKey(): string {
+  // NitroUI replaces this exact `process.env.NITRO_PUBLIC_*` read at build time.
+  const apiKey = process.env.NITRO_PUBLIC_LITEAPI_API_KEY
+  if (typeof apiKey !== 'string' || apiKey.trim().length === 0) {
+    throw new LiteApiError('LiteAPI API key is not configured.', 'config')
+  }
+  return apiKey
 }
 
 function requirePositiveInt(value: number, field: string, max?: number): number {

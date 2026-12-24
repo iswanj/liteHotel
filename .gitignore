@@ -8,4 +8,5 @@ android/.kotlin/
 android/local.properties
 android/**/build/
 android/**/.cxx/
+.env
 .env*.local
